@@ -1,0 +1,589 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Online Test Portal | New Hi Tech Computer Institute</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:#f0f5ff;color:#14213d}header{background:linear-gradient(135deg,#075985,#2563eb);color:white;padding:25px 16px;text-align:center}header h1{font-size:clamp(25px,5vw,40px);margin:0}header p{margin:8px 0 0}main{max-width:1000px;margin:20px auto;padding:0 14px}.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #1232}.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.course{border:0;border-radius:16px;padding:22px 14px;color:#fff;font-size:20px;font-weight:800;cursor:pointer;min-height:125px}.ccc{background:linear-gradient(135deg,#0e7490,#0284c7)}.olevel{background:linear-gradient(135deg,#6d28d9,#9333ea)}.adca{background:linear-gradient(135deg,#c2410c,#f97316)}.dca{background:linear-gradient(135deg,#047857,#10b981)}.dtp{background:linear-gradient(135deg,#be185d,#ec4899)}.cca{background:linear-gradient(135deg,#4338ca,#6366f1)}button{border:0;border-radius:11px;padding:12px 17px;background:#2563eb;color:white;font-weight:700;font-size:16px;cursor:pointer}.secondary{background:#64748b}.testrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #dbe5f4;padding:14px;border-radius:12px;margin:10px 0}.muted{color:#64748b}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:#1d4ed8}.question{border-top:1px solid #e5eaf5;padding:17px 0}.question h3{font-size:17px}label{display:block;padding:10px;border:1px solid #d9e2f2;border-radius:10px;margin:8px 0;cursor:pointer}label:has(input:checked){background:#eaf2ff;border-color:#2563eb}input{margin-right:8px}#result{display:none}.correct{background:#dcfce7!important;border-color:#16a34a!important}.wrong{background:#fee2e2!important;border-color:#dc2626!important}.hidden{display:none}
+.pagehead{font-family:Inter,system-ui,sans-serif}.pagehead a{color:white!important}.pagehead .inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pagehead h1{margin:0}.pagehead p{margin:5px 0 0}.pagehead .navlinks{display:flex;gap:7px;flex-wrap:wrap}.pagehead .navlinks a{background:#ffffff25;border:1px solid #ffffff55;padding:8px 10px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px}.old-home{max-width:1100px;margin:auto}.hidden{display:none!important}</style></head><body><div class="pagehead" style="padding:14px 12px"><div class="inner"><div><h1 style="font-size:24px">NEW HI TECH COMPUTER INSTITUTE</h1><p>Online Test Portal</p></div><nav class="navlinks"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="typing.html">Typing</a><a href="lab.html">O Level Lab</a><a href="student.html">Student Corner</a><a href="admin.html">Website Admin</a></nav></div></div><header><h1>NEW HI TECH COMPUTER INSTITUTE</h1><p>ONLINE TEST PORTAL · Bahraich</p></header><div style="max-width:1000px;margin:12px auto 0;padding:0 14px;text-align:right"><button type="button" onclick="openAdminLogin()">🔐 Admin Panel</button></div><main>
+<section id="home" class="card"><h2>अपना कोर्स चुनें</h2><p class="muted">जिस कोर्स की तैयारी करनी है, उसी पर क्लिक करें। उसके टेस्ट अलग दिखाई देंगे।</p><div class="courses"><button class="course ccc" onclick="showCourse('CCC')">📘 CCC<br><small>CCC Test Series</small></button><button class="course olevel" onclick="showCourse('O Level')">💻 O LEVEL<br><small>O Level Test Series</small></button><button class="course adca" onclick="showCourse('ADCA')">🎓 ADCA<br><small>ADCA Test Series</small></button><button class="course dca" onclick="showCourse('DCA')">📗 DCA<br><small>DCA Test Series</small></button><button class="course dtp" onclick="showCourse('DTP')">🎨 DTP<br><small>DTP Test Series</small></button><button class="course cca" onclick="showCourse('CCA')">📚 CCA<br><small>CCA Test Series</small></button><button class="course tally" style="background:linear-gradient(135deg,#a16207,#eab308)" onclick="showCourse('Tally Prime')">📊 TALLY PRIME<br><small>Tally Test Series</small></button></div></section>
+
+<section id="adminLoginPanel" class="card hidden">
+  <h2>🔐 Admin Login</h2>
+  <p class="muted">अपने Firebase Admin ईमेल और पासवर्ड से Login करें।</p>
+  <input id="adminPasswordInput" type="password" placeholder="Firebase Admin Password" autocomplete="current-password"
+    style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0">
+  <p id="adminLoginError" style="color:#dc2626"></p>
+  <button type="button" onclick="checkAdminLogin()">Login</button>
+  <button type="button" class="secondary" onclick="closeAdmin()">वापस जाएँ</button>
+</section>
+<section id="adminPanel" class="card hidden">
+  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+    <h2>⚙️ Admin Dashboard</h2>
+    <button type="button" class="secondary" onclick="adminLogout()">Logout</button>
+  </div>
+  <p class="muted">यहाँ से इसी पोर्टल में टेस्ट के प्रश्न जोड़े जा सकते हैं। हर प्रश्न के चार विकल्प और एक सही उत्तर रखें।</p>
+  <div class="testrow">
+    <label style="flex:1">कोर्स
+      <select id="adminCourse" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px">
+        <option>CCC</option><option>O Level</option><option>ADCA</option><option>DCA</option><option>DTP</option><option>CCA</option><option>Tally Prime</option>
+      </select>
+    </label>
+    <label style="flex:1">टेस्ट नंबर
+      <select id="adminTestNo" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px">
+        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option>
+      </select>
+    </label>
+  </div>
+  <div class="card" style="box-shadow:none;border:1px solid #dbe5f4;margin:12px 0">
+    <h3>➕ नया कोर्स / Test Series बनाएँ</h3>
+    <div class="testrow"><input id="newCourseName" type="text" placeholder="नए कोर्स का नाम, जैसे Basic Excel" style="flex:1;min-width:180px;padding:11px;border:1px solid #cbd5e1;border-radius:9px"><button type="button" onclick="createCustomCourse()">कोर्स बनाएँ</button></div>
+    <p class="muted">नया कोर्स बनने के बाद वह विद्यार्थी वाले कोर्स पेज पर भी दिखाई देगा।</p>
+  </div>
+  <div class="testrow">
+    <label style="flex:1">टेस्ट का नाम <input id="adminTestTitle" type="text" placeholder="जैसे Hardware और Software" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px"></label>
+    <label style="flex:1">पास होने के लिए (%) <input id="adminPassPercent" type="number" min="1" max="100" value="40" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px"></label>
+  </div>
+  <div class="testrow">
+    <label style="flex:1">गलत उत्तर पर अंक कटौती <input id="adminNegativeMark" type="number" min="0" max="5" step="0.25" value="0" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px"></label>
+    <label style="flex:1;display:flex;align-items:center;gap:8px"><input id="adminShuffle" type="checkbox"> प्रश्नों का क्रम Shuffle करें</label>
+  </div>
+  <button type="button" onclick="saveAdvancedSettings()">टेस्ट सेटिंग सेव करें</button>
+  <p id="advancedSettingsMessage" class="muted"></p>
+  <div class="testrow">
+    <label style="flex:1">टेस्ट का समय (मिनट)
+      <select id="adminDuration" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:6px">
+        <option value="15">15 मिनट</option><option value="20">20 मिनट</option><option value="30">30 मिनट</option><option value="45">45 मिनट</option><option value="60" selected>60 मिनट</option><option value="90">90 मिनट</option><option value="120">120 मिनट</option>
+      </select>
+    </label>
+    <div style="flex:1;align-self:end">
+      <button type="button" onclick="saveTestDuration()">इस टेस्ट का समय सेव करें</button>
+      <p id="durationMessage" class="muted" style="margin:6px 0 0">हर टेस्ट का समय अलग सेट कर सकते हैं।</p>
+    </div>
+  </div>
+  <label>प्रश्न
+    <textarea id="adminQuestion" rows="2" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
+  </label>
+  <div class="testrow">
+    <label style="flex:1">विकल्प A<input id="adminOpt0" style="width:100%;padding:9px" type="text"></label>
+    <label style="flex:1">विकल्प B<input id="adminOpt1" style="width:100%;padding:9px" type="text"></label>
+  </div>
+  <div class="testrow">
+    <label style="flex:1">विकल्प C<input id="adminOpt2" style="width:100%;padding:9px" type="text"></label>
+    <label style="flex:1">विकल्प D<input id="adminOpt3" style="width:100%;padding:9px" type="text"></label>
+  </div>
+  <label>सही उत्तर
+    <select id="adminCorrect" style="display:block;width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      <option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option>
+    </select>
+  </label>
+  <button type="button" onclick="saveAdminQuestion()">प्रश्न सेव करें</button>
+  <button type="button" class="secondary" onclick="clearAdminForm()">फॉर्म साफ करें</button>
+  <hr style="border:0;border-top:1px solid #dbe5f4;margin:18px 0">
+  <h3>एक साथ बहुत सारे प्रश्न जोड़ें</h3>
+  <p class="muted">हर लाइन में यह क्रम रखें: प्रश्न | विकल्प A | विकल्प B | विकल्प C | विकल्प D | सही उत्तर (A/B/C/D)</p>
+  <textarea id="bulkQuestions" rows="7" placeholder="भारत की राजधानी क्या है? | दिल्ली | मुंबई | लखनऊ | पटना | A" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
+  <label>CSV फाइल चुनें <input id="bulkCsvFile" type="file" accept=".csv,text/csv" style="display:block;margin-top:8px"></label>
+  <button type="button" onclick="saveBulkQuestions()">सभी प्रश्न Firebase में सेव करें</button>
+  <button type="button" class="secondary" onclick="downloadCsvTemplate()">CSV नमूना डाउनलोड</button>
+  <p id="adminSaveMessage" class="muted"></p>
+  <div class="card" style="box-shadow:none;border:1px solid #dbe5f4">
+    <h3>चुने हुए टेस्ट में प्रश्न</h3>
+    <p id="adminQuestionCount" class="muted">0 प्रश्न</p>
+    <button type="button" class="secondary" onclick="refreshAdminCount()">गिनती अपडेट करें</button>
+    <div id="adminQuestionManager" style="margin-top:14px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <button type="button" class="secondary" onclick="deleteAllTestQuestions()">इस टेस्ट के सभी प्रश्न हटाएँ</button>
+      <button type="button" style="background:#b91c1c" onclick="deleteWholeTest()">पूरा टेस्ट हटाएँ</button>
+    </div>
+    <p class="muted">हटाए गए प्रश्न वापस नहीं आएँगे। पूरा टेस्ट हटाने पर उसका समय भी हट जाएगा।</p>
+  </div>
+  <hr style="border:0;border-top:1px solid #dbe5f4;margin:20px 0">
+  <h3>📊 विद्यार्थियों के परिणाम</h3>
+  <button type="button" onclick="loadAdminResults()">Results देखें / Refresh</button>
+  <div id="adminResults" class="muted" style="margin-top:12px">परिणाम देखने के लिए बटन दबाएँ।</div>
+</section>
+
+<section id="coursePanel" class="card hidden"><button class="secondary" onclick="goHome()">← सभी कोर्स</button><h2 id="courseTitle"></h2><p id="courseDesc" class="muted"></p><div id="testList"></div></section>
+<section id="quizPanel" class="hidden"><section class="card"><button class="secondary" onclick="backToTests()">← टेस्ट सूची</button><h2 id="quizTitle">CCC · Test 1</h2><div class="top"><span>कुल प्रश्न: <b id="questionTotal">50</b> · कुल अंक: <b id="marksTotal">50</b></span><span>समय: <b id="timer">60:00</b></span></div><p id="studentExamInfo">सभी प्रश्नों के उत्तर चुनें। टेस्ट जमा करने के बाद स्कोर और सही उत्तर दिखेंगे।</p></section><form id="quiz" class="card"></form><section id="result" class="card"></section></section>
+</main><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const qs=[["कंप्यूटर क्या है?", ["इलेक्ट्रॉनिक मशीन", "केवल टीवी", "केवल मोबाइल", "केवल कैलकुलेटर"], 0], ["कंप्यूटर का मुख्य कार्य क्या है?", ["केवल गेम खेलना", "डेटा प्रोसेस करना", "केवल गाना बजाना", "केवल वीडियो देखना"], 1], ["कंप्यूटर का मस्तिष्क किसे कहा जाता है?", ["RAM", "Monitor", "CPU", "Mouse"], 2], ["CPU का पूरा नाम क्या है?", ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Processing User"], 0], ["कंप्यूटर मूल रूप से किस भाषा में कार्य करता है?", ["हिंदी", "अंग्रेजी", "मशीन भाषा", "संस्कृत"], 2], ["कंप्यूटर डेटा किस रूप में प्रोसेस करता है?", ["दशमलव", "बाइनरी", "केवल अक्षर", "केवल चित्र"], 1], ["बाइनरी सिस्टम में कितने अंक होते हैं?", ["2", "8", "10", "16"], 0], ["बाइनरी में कौन से अंक उपयोग होते हैं?", ["1 और 2", "0 और 1", "2 और 3", "0 से 9"], 1], ["कंप्यूटर की पहली पीढ़ी में किसका उपयोग होता था?", ["ट्रांजिस्टर", "IC", "वैक्यूम ट्यूब", "माइक्रोप्रोसेसर"], 2], ["कंप्यूटर का उपयोग किस क्षेत्र में किया जाता है?", ["शिक्षा", "बैंक", "चिकित्सा", "ये सभी"], 3], ["निम्न में से Input Device कौन है?", ["Monitor", "Keyboard", "Printer", "Speaker"], 1], ["Mouse किस प्रकार का उपकरण है?", ["Input", "Output", "Storage", "Processing"], 0], ["स्क्रीन पर जानकारी दिखाने वाला उपकरण कौन है?", ["Keyboard", "Scanner", "Monitor", "Microphone"], 2], ["Printer किस प्रकार का उपकरण है?", ["Input", "Output", "Processing", "Memory"], 1], ["आवाज रिकॉर्ड करने के लिए किसका उपयोग होता है?", ["Monitor", "Printer", "Microphone", "Plotter"], 2], ["कागज की फोटो/डॉक्यूमेंट कंप्यूटर में लाने के लिए क्या प्रयोग होता है?", ["Scanner", "Speaker", "Projector", "Printer"], 0], ["Joystick का उपयोग मुख्यतः किसमें होता है?", ["टाइपिंग", "गेम खेलने में", "प्रिंटिंग", "स्कैनिंग"], 1], ["Barcode Reader क्या करता है?", ["बारकोड पढ़ता है", "आवाज रिकॉर्ड करता है", "फोटो छापता है", "स्क्रीन दिखाता है"], 0], ["Speaker किस प्रकार का उपकरण है?", ["Input", "Output", "Storage", "Processing"], 1], ["Touchscreen किस प्रकार कार्य कर सकती है?", ["केवल Input", "केवल Output", "Input और Output दोनों", "केवल Storage"], 2], ["RAM का पूरा नाम क्या है?", ["Read Access Memory", "Random Access Memory", "Run Access Machine", "Ready Access Memory"], 1], ["ROM का पूरा नाम क्या है?", ["Read Only Memory", "Random Open Memory", "Run Only Machine", "Read Online Memory"], 0], ["RAM किस प्रकार की मेमोरी है?", ["स्थायी", "अस्थायी", "केवल बाहरी", "ऑप्टिकल"], 1], ["कंप्यूटर बंद होने पर RAM का डेटा सामान्यतः क्या होता है?", ["सुरक्षित रहता है", "प्रिंट हो जाता है", "मिट जाता है", "इंटरनेट पर चला जाता है"], 2], ["निम्न में से स्टोरेज डिवाइस कौन है?", ["Keyboard", "Mouse", "SSD", "Monitor"], 2], ["Pen Drive किस प्रकार का स्टोरेज है?", ["Flash Memory", "केवल RAM", "केवल ROM", "Cache"], 0], ["CD का पूरा नाम क्या है?", ["Compact Disc", "Computer Disk", "Control Drive", "Common Data"], 0], ["DVD का पूरा नाम क्या है?", ["Digital Video Device", "Digital Versatile Disc", "Data Visual Drive", "Direct Video Disk"], 1], ["1 Byte में कितने Bits होते हैं?", ["2", "4", "8", "16"], 2], ["स्टोरेज क्षमता की इकाई कौन है?", ["Meter", "Liter", "Kilogram", "Gigabyte"], 3], ["Operating System क्या है?", ["Hardware", "System Software", "Input Device", "Output Device"], 1], ["निम्न में से Operating System कौन है?", ["Windows", "MS Word", "Photoshop", "Google"], 0], ["Android क्या है?", ["मोबाइल Operating System", "Printer", "Keyboard", "Spreadsheet"], 0], ["MS Word किस प्रकार का सॉफ्टवेयर है?", ["System Software", "Application Software", "Hardware", "Firmware"], 1], ["कंप्यूटर में फाइल क्या होती है?", ["डेटा का संग्रह", "केवल मशीन", "केवल स्क्रीन", "केवल कीबोर्ड"], 0], ["Folder का उपयोग किस लिए होता है?", ["फाइल व्यवस्थित करने के लिए", "कंप्यूटर बंद करने के लिए", "आवाज सुनने के लिए", "प्रिंट निकालने के लिए"], 0], ["कंप्यूटर चालू होने की प्रक्रिया क्या कहलाती है?", ["Scanning", "Booting", "Editing", "Printing"], 1], ["कंप्यूटर बंद करने का सही विकल्प क्या है?", ["Refresh", "Restart", "Shut Down", "Rename"], 2], ["Antivirus का उपयोग किस लिए किया जाता है?", ["वायरस से सुरक्षा", "टाइपिंग", "फोटो बनाना", "गाना सुनना"], 0], ["कंप्यूटर वायरस क्या है?", ["उपयोगी उपकरण", "हानिकारक प्रोग्राम", "Output Device", "मेमोरी चिप"], 1], ["WWW का पूरा नाम क्या है?", ["World Wide Web", "World Web Window", "Wide World Web", "Web Wide World"], 0], ["वेबसाइट खोलने के लिए किसका उपयोग होता है?", ["Web Browser", "Paint", "Calculator", "Notepad"], 0], ["निम्न में से Web Browser कौन है?", ["MS Excel", "Google Chrome", "Windows", "VLC"], 1], ["URL का पूरा नाम क्या है?", ["Uniform Resource Locator", "Universal Record Link", "User Resource Line", "Uniform Read Link"], 0], ["Email का पूरा नाम क्या है?", ["Easy Mail", "Electronic Mail", "Express Mail", "Extra Mail"], 1], ["Save करने की Shortcut Key क्या है?", ["Ctrl + P", "Ctrl + S", "Ctrl + X", "Ctrl + D"], 1], ["Copy करने की Shortcut Key क्या है?", ["Ctrl + C", "Ctrl + V", "Ctrl + Z", "Ctrl + A"], 0], ["Paste करने की Shortcut Key क्या है?", ["Ctrl + X", "Ctrl + P", "Ctrl + V", "Ctrl + S"], 2], ["Print करने की Shortcut Key क्या है?", ["Ctrl + A", "Ctrl + P", "Ctrl + C", "Ctrl + N"], 1], ["सभी टेक्स्ट Select करने की Shortcut Key क्या है?", ["Ctrl + X", "Ctrl + V", "Ctrl + A", "Ctrl + Z"], 2]];
+const tallyQs=[
+["Tally Prime मुख्य रूप से किस कार्य के लिए उपयोग होता है?",["Accounting एवं business management","Photo editing","Video editing","Web browsing"],0],
+["Tally में नई कंपनी बनाने के लिए कौन-सा विकल्प उपयोग होता है?",["Create Company","Delete Company","Print","Export"],0],
+["Tally Prime में Gateway of Tally किसका मुख्य पेज है?",["मुख्य कार्य क्षेत्र","केवल प्रिंट पेज","ईमेल पेज","ब्राउज़र"],0],
+["Accounting में Ledger क्या दर्शाता है?",["खाते का रिकॉर्ड","केवल स्टॉक","केवल रिपोर्ट का रंग","कंप्यूटर फोल्डर"],0],
+["Cash खाते का सामान्यतः कौन-सा Group होता है?",["Cash-in-Hand","Sales Accounts","Duties & Taxes","Fixed Assets"],0],
+["Bank खाते को सामान्यतः किस Group में रखा जाता है?",["Bank Accounts","Capital Account","Purchase Accounts","Indirect Income"],0],
+["Sales Ledger सामान्यतः किस Group में आता है?",["Sales Accounts","Purchase Accounts","Fixed Assets","Loans"],0],
+["Purchase Ledger सामान्यतः किस Group में आता है?",["Purchase Accounts","Sales Accounts","Bank Accounts","Capital Account"],0],
+["Contra Voucher का उपयोग सामान्यतः किसके लिए होता है?",["Cash/Bank के बीच लेन-देन","माल की बिक्री","माल की खरीद","वेतन भुगतान"],0],
+["Payment Voucher किसलिए उपयोग होता है?",["भुगतान दर्ज करने के लिए","प्राप्ति दर्ज करने के लिए","बिक्री दर्ज करने के लिए","स्टॉक गिनने के लिए"],0],
+["Receipt Voucher किसलिए उपयोग होता है?",["रकम प्राप्ति दर्ज करने के लिए","भुगतान दर्ज करने के लिए","माल खरीदने के लिए","कंपनी बनाने के लिए"],0],
+["Journal Voucher का उपयोग किसमें होता है?",["समायोजन प्रविष्टियाँ","केवल नकद बिक्री","केवल बैंक जमा","केवल स्टॉक सूची"],0],
+["Sales Voucher किस लेन-देन के लिए है?",["बिक्री","खरीद","वेतन","बैंक मिलान"],0],
+["Purchase Voucher किस लेन-देन के लिए है?",["खरीद","बिक्री","पूंजी","मालिक निकासी"],0],
+["Debit Note सामान्यतः किससे संबंधित है?",["Purchase Return","Sales Return","Cash Deposit","Salary"],0],
+["Credit Note सामान्यतः किससे संबंधित है?",["Sales Return","Purchase Return","Bank Reconciliation","Depreciation"],0],
+["Tally में GST का पूरा नाम क्या है?",["Goods and Services Tax","General Sales Transfer","Goods Stock Total","Global Service Tax"],0],
+["GST में CGST का अर्थ क्या है?",["Central Goods and Services Tax","Common Goods Sales Tax","Central General Service Tax","Combined GST"],0],
+["SGST का पूरा नाम क्या है?",["State Goods and Services Tax","Sales Goods Service Tax","Standard GST","State General Sales Tax"],0],
+["IGST सामान्यतः किस प्रकार की बिक्री पर लगता है?",["Inter-state supply","केवल राज्य के भीतर","केवल नकद बिक्री","केवल निर्यात पैकिंग"],0],
+["एक ही राज्य के भीतर सामान्य taxable supply पर सामान्यतः कौन-से कर लगते हैं?",["CGST और SGST","केवल IGST","केवल Customs Duty","कोई GST नहीं"],0],
+["Stock Item क्या होता है?",["Inventory में रखी वस्तु","बैंक खाता","ग्राहक का पता","वाउचर नंबर"],0],
+["Stock Group का उपयोग किसलिए होता है?",["समान वस्तुओं को वर्गीकृत करने के लिए","बैंक खातों को मिलाने के लिए","कर्मचारी वेतन के लिए","ईमेल भेजने के लिए"],0],
+["Unit of Measure का उदाहरण कौन-सा है?",["Nos","Ledger","Voucher","Company"],0],
+["Godown का उपयोग किसके लिए होता है?",["स्टॉक का स्थान/भंडारण","बैंक ब्याज","कर दर","वेतन पर्ची"],0],
+["Balance Sheet क्या दिखाती है?",["एक तारीख पर assets और liabilities","केवल दैनिक बिक्री","केवल नकद रसीद","केवल स्टॉक मात्रा"],0],
+["Profit & Loss Account किसका परिणाम दिखाता है?",["अवधि का लाभ या हानि","कंप्यूटर की गति","केवल बैंक बैलेंस","केवल GST नंबर"],0],
+["Trial Balance का मुख्य उद्देश्य क्या है?",["Ledger balances का सार और arithmetic check","स्टॉक बेचना","कंपनी हटाना","ईमेल भेजना"],0],
+["Capital का अर्थ लेखांकन में क्या है?",["मालिक द्वारा व्यवसाय में लगाई गई राशि/संपत्ति","ग्राहक की बिक्री","बिजली बिल","बैंक शुल्क"],0],
+["Drawings क्या हैं?",["मालिक द्वारा निजी उपयोग हेतु निकासी","ग्राहक से प्राप्त बिक्री","माल खरीद","बैंक ऋण"],0],
+["Outstanding Expense का अर्थ क्या है?",["खर्च हुआ पर अभी भुगतान बाकी","पहले से प्राप्त आय","मालिक की पूंजी","नकद बिक्री"],0],
+["Prepaid Expense क्या है?",["अग्रिम भुगतान किया गया खर्च","बकाया बिक्री","अप्राप्त पूंजी","खराब ऋण"],0],
+["Depreciation किस पर लगाया जाता है?",["Fixed Assets","Cash Sales","Customer Names","Voucher Types"],0],
+["Bank Reconciliation का उद्देश्य क्या है?",["Cash Book और Bank Statement का मिलान","स्टॉक का मूल्य बदलना","GST रिटर्न भरना","कर्मचारी जोड़ना"],0],
+["Cost Centre का उपयोग किसलिए होता है?",["विभाग/कार्य के अनुसार खर्च या आय का विश्लेषण","कंपनी का लोगो बनाने","ईमेल भेजने","स्टॉक यूनिट बदलने"],0],
+["Payroll किससे संबंधित है?",["कर्मचारियों के वेतन प्रबंधन से","माल की बिक्री से","बैंक मिलान से","ग्राहक सूची से"],0],
+["Tally में Backup क्यों लेना चाहिए?",["डेटा सुरक्षित रखने के लिए","स्क्रीन चमकाने के लिए","GST हटाने के लिए","वाउचर रंगने के लिए"],0],
+["Restore का अर्थ क्या है?",["Backup से डेटा वापस लाना","डेटा प्रिंट करना","कंपनी बंद करना","लेजर छिपाना"],0],
+["Voucher Numbering किसलिए उपयोगी है?",["लेन-देन की पहचान और क्रम के लिए","स्क्रीन लॉक करने","स्टॉक का रंग बदलने","कंपनी का नाम बदलने"],0],
+["Party Ledger सामान्यतः किसका खाता होता है?",["ग्राहक या सप्लायर","केवल कंप्यूटर","केवल बैंक शाखा","केवल कर्मचारी ID"],0],
+["Sundry Debtors कौन होते हैं?",["जिनसे व्यवसाय को पैसा लेना है","जिन्हें व्यवसाय को पैसा देना है","कंपनी के मालिक","बैंक कर्मचारी"],0],
+["Sundry Creditors कौन होते हैं?",["जिन्हें व्यवसाय को पैसा देना है","जिनसे पैसा लेना है","केवल ग्राहक","केवल कर्मचारी"],0],
+["Purchase Return का अर्थ क्या है?",["खरीदा हुआ माल वापस करना","माल बेचना","नकद जमा करना","वेतन देना"],0],
+["Sales Return का अर्थ क्या है?",["ग्राहक द्वारा बेचा गया माल वापस करना","माल खरीदना","बैंक से ऋण लेना","पूंजी लगाना"],0],
+["Tally में e-Way Bill किससे संबंधित है?",["माल के परिवहन से जुड़े अनुपालन","वेतन गणना","कंपनी का लोगो","बैंक पासबुक"],0],
+["HSN Code किससे संबंधित है?",["वस्तुओं के वर्गीकरण से","कर्मचारी उपस्थिति","बैंक IFSC","ईमेल पते"],0],
+["SAC Code किससे संबंधित है?",["सेवाओं के वर्गीकरण से","स्टॉक गोदाम","कंप्यूटर हार्डवेयर","कर्मचारी ID"],0],
+["Tally में रिपोर्ट का उपयोग किसलिए होता है?",["व्यवसाय के खातों/लेन-देन का सार देखने","केवल गेम खेलने","फोटो खींचने","ऑपरेटिंग सिस्टम बदलने"],0],
+["Accounting में Asset क्या है?",["व्यवसाय के नियंत्रण में संसाधन","व्यवसाय का खर्च मात्र","केवल बिक्री","केवल कर"],0],
+["Liability का अर्थ क्या है?",["व्यवसाय की देनदारी","व्यवसाय की मशीन","केवल नकद","केवल आय"],0]
+];
+let activeQs=qs;let seconds=3600,activeDurationMinutes=60,submitted=false,interval=null;let activeTestMeta={course:"CCC",testNo:1,title:"Computer Fundamentals",passPercent:40,negativeMark:0,shuffle:false};let activeStudent={name:"विद्यार्थी",roll:""};const $=id=>document.getElementById(id);function goHome(){$('home').classList.remove('hidden');$('coursePanel').classList.add('hidden');$('quizPanel').classList.add('hidden')}
+function showCourse(course){$('home').classList.add('hidden');$('quizPanel').classList.add('hidden');$('coursePanel').classList.remove('hidden');$('courseTitle').textContent=course+' ONLINE TEST SERIES';$('courseDesc').textContent=course==='CCC'?'हर टेस्ट में 50 प्रश्न · समय 60 मिनट · ऑटो रिजल्ट':'इस कोर्स के अलग-अलग विषयों की टेस्ट सीरीज़';let list=$('testList');list.innerHTML='';let names=course==='CCC'?['Computer Fundamentals','Hardware एवं Software','Windows एवं File Management','LibreOffice Writer','LibreOffice Calc','LibreOffice Impress','Internet एवं Web','Email एवं Digital Communication','Cyber Security एवं Digital Payment','Full Mock Test']:course==='O Level'?['IT Tools and Network Basics','Web Designing and Publishing','Programming and Problem Solving through Python','Internet of Things and its Applications','O Level Full Mock Test']:course==='ADCA'?['Computer Fundamentals','Operating System','MS Office','Advanced Excel','DTP एवं Graphics','HTML एवं CSS','Database','Programming','ADCA Full Mock Test']:course==='Tally Prime'?['Tally Introduction एवं Company Creation','Groups एवं Ledgers','Accounting Vouchers','Purchase एवं Sales','GST','Inventory Management','Banking एवं Reconciliation','Payroll','Final Accounts','Full Mock Test']:course==='DTP'?['DTP Fundamentals','PageMaker','CorelDRAW','Adobe Photoshop','Adobe InDesign',' फोटो एडिटिंग एवं डिजाइन','Typography एवं Color Theory','Printing एवं Page Layout','DTP Practical','DTP Full Mock Test']:course==='CCA'?['Computer Fundamentals','Windows एवं File Management','MS Word','MS Excel','MS PowerPoint','Internet एवं Email','Typing एवं हिंदी टाइपिंग','Digital Payments एवं Cyber Security','Computer Practical','CCA Full Mock Test']:['Computer Fundamentals','Windows','MS Word','MS Excel','PowerPoint','Internet','DCA Full Mock Test'];names.forEach((name,i)=>{let row=document.createElement('div');row.className='testrow';let info=document.createElement('div');info.innerHTML='<b>Test '+(i+1)+' – '+name+'</b><div class="muted">50 प्रश्न · 60 मिनट</div>';row.appendChild(info);let b=document.createElement('button');if((course==='CCC'&&i===0)||(course==='Tally Prime'&&i===0)){b.textContent='टेस्ट शुरू करें';b.onclick=()=>course==='CCC'?startCCC():startTally();}else{b.textContent='जल्द उपलब्ध';b.disabled=true;b.style.opacity='.55'}row.appendChild(b);list.appendChild(row)});}
+function backToTests(){if(interval)clearInterval(interval);$('quizPanel').classList.add('hidden');$('coursePanel').classList.remove('hidden')}
+function startCCC(){activeQs=qs;$('coursePanel').classList.add('hidden');$('quizPanel').classList.remove('hidden');$('quizTitle').textContent='CCC · Test 1 – Computer Fundamentals';renderQuiz();}
+function startTally(){activeQs=tallyQs;$('coursePanel').classList.add('hidden');$('quizPanel').classList.remove('hidden');$('quizTitle').textContent='Tally Prime · Test 1 – Introduction & Accounting';renderQuiz();}
+function renderQuiz(){seconds=activeDurationMinutes*60;submitted=false;if($('questionTotal'))$('questionTotal').textContent=activeQs.length;if($('marksTotal'))$('marksTotal').textContent=activeQs.length;$('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');$('result').style.display='none';$('result').innerHTML='';let form=$('quiz');form.innerHTML='';activeQs.forEach((q,i)=>{let div=document.createElement('div');div.className='question';let h=document.createElement('h3');h.textContent=(i+1)+'. '+q[0];div.appendChild(h);q[1].forEach((opt,j)=>{let lab=document.createElement('label');let radio=document.createElement('input');radio.type='radio';radio.name='q'+i;radio.value=j;lab.appendChild(radio);lab.append(' '+String.fromCharCode(65+j)+'. '+opt);div.appendChild(lab)});form.appendChild(div)});let btn=document.createElement('button');btn.type='button';btn.textContent='टेस्ट जमा करें और रिजल्ट देखें';btn.onclick=submitTest;form.appendChild(btn);if(interval)clearInterval(interval);interval=setInterval(()=>{if(submitted)return;seconds--; $('timer').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');if(seconds<=0)submitTest()},1000)}
+async function submitTest(){
+  if(submitted)return;submitted=true;clearInterval(interval);
+  let form=$("quiz"), correct=0, wrong=0, unanswered=0;
+  activeQs.forEach((q,i)=>{let selected=form.querySelector('input[name=q'+i+']:checked');if(selected&&Number(selected.value)===q[2])correct++;else if(selected)wrong++;else unanswered++;let labels=form.querySelectorAll('.question')[i].querySelectorAll('label');labels[q[2]].classList.add('correct');if(selected&&Number(selected.value)!==q[2])labels[Number(selected.value)].classList.add('wrong')});
+  const rawScore=correct-(wrong*(activeTestMeta.negativeMark||0)); const score=Math.max(0,rawScore); const percent=Math.round((score/activeQs.length)*100); const passed=percent >= (activeTestMeta.passPercent||40);
+  $("result").style.display="block";
+  $("result").innerHTML='<h2>आपका परिणाम</h2><p style="font-size:24px;font-weight:bold;color:#2563eb">'+score.toFixed(2)+' / '+activeQs.length+' अंक</p><p>सही: '+correct+' · गलत: '+wrong+' · छोड़े: '+unanswered+' · प्रतिशत: '+percent+'%</p><p style="font-size:20px;font-weight:bold;color:'+(passed?'#15803d':'#b91c1c')+'">'+(passed?'बधाई! आप पास हो गए।':'आप पास नहीं हुए। अभ्यास जारी रखें।')+'</p><p>गलत उत्तर पर कटौती: '+(activeTestMeta.negativeMark||0)+' अंक · पासिंग: '+(activeTestMeta.passPercent||40)+'%</p><button type="button" onclick="printTestCertificate()">Certificate / Result प्रिंट करें</button> <button type="button" class="secondary" onclick="renderQuiz()">दोबारा टेस्ट दें</button><p id="resultSaveStatus" class="muted">परिणाम रिकॉर्ड सेव करने की कोशिश हो रही है...</p>';
+  $("result").scrollIntoView({behavior:"smooth"});form.querySelectorAll('input').forEach(x=>x.disabled=true);
+  try {
+    if (firebase.auth().currentUser && firebase.auth().currentUser.uid === ADMIN_UID) { /* Admin session is already authenticated */ }
+    else if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
+    await db.collection("testResults").add({studentName:activeStudent.name,roll:activeStudent.roll,course:activeTestMeta.course,testNo:activeTestMeta.testNo,testTitle:activeTestMeta.title,score:Number(score.toFixed(2)),correct,wrong,unanswered,total:activeQs.length,percent,passed,submittedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    $("resultSaveStatus").textContent="आपका Result रिकॉर्ड में सेव हो गया।";
+  } catch(e) { $("resultSaveStatus").textContent="Result स्क्रीन पर दिख रहा है, लेकिन रिकॉर्ड में सेव नहीं हुआ: "+e.message+" (Firebase Rules / Anonymous Login सेटिंग जाँचें)।"; }
+}
+function printTestCertificate(){
+  const win=window.open("","_blank"); if(!win){alert("Certificate प्रिंट करने के लिए popup allow करें।");return;}
+  const resultText=$("result").innerText;
+  win.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Test Certificate</title><style>body{font-family:Arial,sans-serif;padding:35px;text-align:center;color:#17345d}.sheet{border:8px double #1d4ed8;padding:35px;min-height:480px}h1{color:#075985;font-size:30px}.name{font-size:28px;font-weight:bold;margin:28px}p{font-size:18px;line-height:1.6}.small{font-size:13px}</style></head><body><div class="sheet"><h1>NEW HI TECH COMPUTER INSTITUTE</h1><h2>ONLINE TEST RESULT CERTIFICATE</h2><p>This is to certify that</p><div class="name">'+escapeHtml(activeStudent.name)+'</div><p>Roll No.: '+escapeHtml(activeStudent.roll||"-")+'</p><p>has completed <b>'+escapeHtml(activeTestMeta.course+' – '+activeTestMeta.title)+'</b></p><p>'+escapeHtml(resultText).replace(/\\n/g,'<br>')+'</p><p class="small">यह ऑनलाइन टेस्ट परिणाम प्रमाण-पत्र है, शैक्षणिक कोर्स प्रमाण-पत्र नहीं।</p><p>New Hi Tech Computer Institute · Bahraich</p></div></body></html>');
+  win.document.close(); win.focus(); setTimeout(()=>win.print(),300);
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+</script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCJMtm6qwB9GKeCSyMvhHwafdWcnP4r47c",
+  authDomain: "new-hi-tech-computer-institute.firebaseapp.com",
+  projectId: "new-hi-tech-computer-institute",
+  storageBucket: "new-hi-tech-computer-institute.firebasestorage.app",
+  messagingSenderId: "805608766416",
+  appId: "1:805608766416:web:2698bb85eca8e52c1057d5",
+  measurementId: "G-C40NWPR7L7"
+};
+if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const ADMIN_UID = "rDDW4TmIvNVlqTgzHGCpAAHkIPU2";
+const $admin = id => document.getElementById(id);
+
+function openAdminLogin() {
+  ["home","coursePanel","quizPanel","adminPanel"].forEach(id => $(id).classList.add("hidden"));
+  $("adminLoginPanel").classList.remove("hidden");
+  $("adminPasswordInput").value = "";
+  $("adminLoginError").textContent = "";
+}
+function closeAdmin() {
+  $("adminLoginPanel").classList.add("hidden");
+  $("home").classList.remove("hidden");
+}
+async function checkAdminLogin() {
+  const password = $("adminPasswordInput").value;
+  if (!password) { $("adminLoginError").textContent = "पासवर्ड डालें।"; return; }
+  const email = window.prompt("अपना Firebase Admin ईमेल डालें:");
+  if (!email) return;
+  $("adminLoginError").textContent = "Login जाँच रहे हैं...";
+  try {
+    const credential = await auth.signInWithEmailAndPassword(email.trim(), password);
+    if (credential.user.uid !== ADMIN_UID) {
+      await auth.signOut();
+      throw new Error("यह अकाउंट अधिकृत Admin नहीं है।");
+    }
+    $("adminLoginPanel").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+    $("adminSaveMessage").textContent = "Admin Login सफल। प्रश्न Firebase में सेव होंगे।";
+    await refreshAdminCount();
+    await loadAdminDuration();
+    await loadAdvancedSettings();
+    await loadCustomCourses();
+  } catch (e) {
+    $("adminLoginError").textContent = "Login असफल: " + (e.message || "ईमेल/पासवर्ड जाँचें।");
+  }
+}
+async function adminLogout() {
+  try { await auth.signOut(); } catch(e) {}
+  $("adminPanel").classList.add("hidden");
+  $("home").classList.remove("hidden");
+  $("adminPasswordInput").value = "";
+}
+function currentAdminKey() {
+  return $("adminCourse").value + "__" + $("adminTestNo").value;
+}
+function testDocRef(course, testNo) {
+  return db.collection("tests").doc(encodeURIComponent(course + "__" + testNo));
+}
+async function getTestDuration(course, testNo) {
+  const snap = await testDocRef(course, testNo).get();
+  const value = snap.exists ? Number(snap.data().durationMinutes) : 60;
+  return Number.isFinite(value) && value >= 1 ? value : 60;
+}
+async function getTestMeta(course, testNo) {
+  const snap = await testDocRef(course, testNo).get();
+  return snap.exists ? (snap.data() || {}) : {};
+}
+async function loadAdvancedSettings() {
+  try {
+    const m = await getTestMeta($("adminCourse").value, $("adminTestNo").value);
+    $("adminTestTitle").value = m.title || "";
+    $("adminPassPercent").value = Number.isFinite(Number(m.passPercent)) ? Number(m.passPercent) : 40;
+    $("adminNegativeMark").value = Number.isFinite(Number(m.negativeMark)) ? Number(m.negativeMark) : 0;
+    $("adminShuffle").checked = !!m.shuffle;
+  } catch(e) { $("advancedSettingsMessage").textContent = "सेटिंग लोड नहीं हुई: " + e.message; }
+}
+async function saveAdvancedSettings() {
+  if (!adminCanEditTests()) return;
+  const course = $("adminCourse").value, testNo = Number($("adminTestNo").value);
+  const title = $("adminTestTitle").value.trim();
+  const passPercent = Number($("adminPassPercent").value);
+  const negativeMark = Number($("adminNegativeMark").value);
+  if (!title) { $("advancedSettingsMessage").textContent = "टेस्ट का नाम लिखें।"; return; }
+  if (!(passPercent >= 1 && passPercent <= 100) || !(negativeMark >= 0 && negativeMark <= 5)) { $("advancedSettingsMessage").textContent = "पास प्रतिशत 1–100 और गलत उत्तर कटौती 0–5 रखें।"; return; }
+  try {
+    await testDocRef(course, testNo).set({course, testNo, title, passPercent, negativeMark, shuffle: $("adminShuffle").checked, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true});
+    $("advancedSettingsMessage").textContent = "टेस्ट का नाम और Advanced Settings सेव हो गईं।";
+  } catch(e) { $("advancedSettingsMessage").textContent = "सेटिंग सेव नहीं हुई: " + e.message; }
+}
+async function createCustomCourse() {
+  if (!adminCanEditTests()) return;
+  const name = $("newCourseName").value.trim();
+  if (!name) { alert("कोर्स का नाम लिखें।"); return; }
+  if (name.length > 45) { alert("कोर्स का नाम 45 अक्षरों से छोटा रखें।"); return; }
+  try {
+    await testDocRef(name, 0).set({course:name, testNo:0, courseMeta:true, createdAt:firebase.firestore.FieldValue.serverTimestamp(), createdBy:ADMIN_UID}, {merge:true});
+    addCourseOption(name);
+    $("adminCourse").value = name;
+    $("newCourseName").value = "";
+    await loadCustomCourses();
+    await refreshAdminCount(); await loadAdminDuration(); await loadAdvancedSettings();
+    alert("नया कोर्स बन गया। अब टेस्ट नंबर चुनकर उसका नाम और प्रश्न जोड़ें।");
+  } catch(e) { alert("कोर्स नहीं बन पाया: " + e.message + "\nFirebase Rules में tests collection के admin write और public read की अनुमति जाँचें।"); }
+}
+function addCourseOption(name) {
+  const select = $("adminCourse");
+  if (![...select.options].some(o => o.value === name)) { const o = document.createElement("option"); o.value = name; o.textContent = name; select.appendChild(o); }
+  const home = document.querySelector("#home .courses");
+  if (home && ![...home.querySelectorAll("button")].some(b => b.dataset.course === name)) {
+    const b = document.createElement("button"); b.className = "course"; b.dataset.course = name; b.style.background = "linear-gradient(135deg,#0f766e,#0ea5e9)"; b.textContent = "📘 " + name + "\nTest Series"; b.onclick = () => showCourse(name); home.appendChild(b);
+  }
+  if (!courseTests[name]) courseTests[name] = [];
+}
+async function loadCustomCourses() {
+  try {
+    const snap = await db.collection("tests").where("courseMeta", "==", true).get();
+    snap.forEach(doc => { const name = (doc.data() || {}).course; if (name) addCourseOption(name); });
+  } catch(e) { console.warn("Custom course list unavailable", e); }
+}
+async function loadAdminResults() {
+  const box = $("adminResults");
+  if (!adminCanEditTests()) return;
+  box.textContent = "परिणाम लोड हो रहे हैं...";
+  try {
+    const snap = await db.collection("testResults").orderBy("submittedAt", "desc").limit(100).get();
+    if (snap.empty) { box.textContent = "अभी कोई परिणाम उपलब्ध नहीं है।"; return; }
+    box.innerHTML = "";
+    snap.forEach(doc => {
+      const r = doc.data() || {}; const row = document.createElement("div"); row.className = "testrow";
+      const info = document.createElement("div"); info.style.flex = "1";
+      info.textContent = `${r.studentName || "विद्यार्थी"} | Roll: ${r.roll || "-"} | ${r.course || ""} Test ${r.testNo || ""} | ${r.score}/${r.total} (${r.percent || 0}%) | ${r.passed ? "पास" : "फेल"}`;
+      row.appendChild(info); box.appendChild(row);
+    });
+  } catch(e) { box.textContent = "Results नहीं खुल पाए: " + e.message + ". Firebase में testResults collection की सुरक्षित read/write Rules सेट करनी होंगी।"; }
+}
+async function loadAdminDuration() {
+  try {
+    const minutes = await getTestDuration($("adminCourse").value, $("adminTestNo").value);
+    $("adminDuration").value = String(minutes);
+    $("durationMessage").textContent = "इस टेस्ट का वर्तमान समय: " + minutes + " मिनट";
+  } catch(e) {
+    $("durationMessage").textContent = "समय लोड नहीं हुआ: " + e.message;
+  }
+}
+async function saveTestDuration() {
+  const course = $("adminCourse").value, testNo = $("adminTestNo").value;
+  const minutes = Number($("adminDuration").value);
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    $("durationMessage").textContent = "पहले Admin Login करें।"; return;
+  }
+  try {
+    await testDocRef(course, testNo).set({
+      course, testNo: Number(testNo), durationMinutes: minutes,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, {merge:true});
+    $("durationMessage").textContent = "समय सेव हो गया: " + minutes + " मिनट";
+  } catch(e) {
+    $("durationMessage").textContent = "समय सेव नहीं हुआ: " + e.message;
+  }
+}
+async function getCloudQuestions(course, testNo) {
+  const snap = await testDocRef(course, testNo).get();
+  if (!snap.exists || snap.data().status !== "published") return [];
+  const data = snap.data();
+  if (!Array.isArray(data.questions)) return [];
+  // Firestore questions are stored as objects; convert them back to the quiz array format.
+  return data.questions.map(q => Array.isArray(q)
+    ? q
+    : [q.question || "", Array.isArray(q.options) ? q.options : [], Number(q.correct) || 0]);
+}
+async function writeCloudQuestions(course, testNo, questions) {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) throw new Error("पहले Admin Login करें।");
+  // Firestore rejects nested arrays. Store each question as a map/object instead.
+  const firestoreQuestions = questions.map(q => ({
+    question: String(q[0] || ""),
+    options: Array.isArray(q[1]) ? q[1].map(option => String(option)) : [],
+    correct: Number(q[2]) || 0
+  }));
+  const payload = JSON.stringify(firestoreQuestions);
+  if (new Blob([payload]).size > 850000) throw new Error("यह प्रश्न सेट Firestore की सुरक्षित सीमा से बड़ा है। इसे छोटे टेस्ट में बाँटें।");
+  await testDocRef(course, testNo).set({
+    course, testNo: Number(testNo), questions: firestoreQuestions,
+    status: "published", updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, {merge:true});
+}
+async function refreshAdminCount() {
+  try {
+    const questions = await getCloudQuestions($("adminCourse").value, $("adminTestNo").value);
+    $("adminQuestionCount").textContent = questions.length + " प्रश्न Firebase में सेव हैं";
+    renderAdminQuestionManager(questions);
+  } catch(e) {
+    $("adminQuestionCount").textContent = "Firebase से प्रश्न नहीं पढ़ पाए: " + e.message;
+    $("adminQuestionManager").textContent = "";
+  }
+}
+function renderAdminQuestionManager(questions) {
+  const box = $("adminQuestionManager");
+  box.innerHTML = "";
+  if (!questions.length) {
+    box.innerHTML = "<p class='muted'>इस टेस्ट में हटाने के लिए कोई प्रकाशित प्रश्न नहीं है।</p>";
+    return;
+  }
+  const heading = document.createElement("h4");
+  heading.textContent = "प्रश्न सूची — किसी एक को हटाएँ";
+  box.appendChild(heading);
+  questions.forEach((q, index) => {
+    const row = document.createElement("div");
+    row.className = "testrow";
+    const title = document.createElement("div");
+    title.style.flex = "1";
+    title.textContent = (index + 1) + ". " + String(q[0] || "");
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "हटाएँ";
+    del.style.background = "#b91c1c";
+    del.onclick = () => deleteOneTestQuestion(index);
+    row.appendChild(title);
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+function adminCanEditTests() {
+  if (!auth.currentUser || auth.currentUser.uid !== ADMIN_UID) {
+    alert("पहले अधिकृत Admin Login करें।");
+    return false;
+  }
+  return true;
+}
+async function deleteOneTestQuestion(index) {
+  if (!adminCanEditTests()) return;
+  const course = $("adminCourse").value, testNo = $("adminTestNo").value;
+  try {
+    const questions = await getCloudQuestions(course, testNo);
+    if (index < 0 || index >= questions.length) return;
+    if (!confirm("प्रश्न नंबर " + (index + 1) + " हटाएँ? यह वापस नहीं आएगा।")) return;
+    questions.splice(index, 1);
+    await testDocRef(course, testNo).set({
+      course, testNo: Number(testNo), questions,
+      status: questions.length ? "published" : "draft",
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, {merge:true});
+    $("adminSaveMessage").textContent = "चुना हुआ प्रश्न हटा दिया गया।";
+    await refreshAdminCount();
+  } catch(e) {
+    $("adminSaveMessage").textContent = "प्रश्न नहीं हट पाया: " + e.message;
+  }
+}
+async function deleteAllTestQuestions() {
+  if (!adminCanEditTests()) return;
+  const course = $("adminCourse").value, testNo = $("adminTestNo").value;
+  if (!confirm(course + " Test " + testNo + " के सभी प्रश्न हटाएँ? यह वापस नहीं आएगा।")) return;
+  try {
+    await testDocRef(course, testNo).set({
+      course, testNo: Number(testNo), questions: [], status: "draft",
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, {merge:true});
+    $("adminSaveMessage").textContent = "इस टेस्ट के सभी प्रश्न हटा दिए गए।";
+    await refreshAdminCount();
+  } catch(e) {
+    $("adminSaveMessage").textContent = "प्रश्न नहीं हटे: " + e.message;
+  }
+}
+async function deleteWholeTest() {
+  if (!adminCanEditTests()) return;
+  const course = $("adminCourse").value, testNo = $("adminTestNo").value;
+  if (!confirm(course + " Test " + testNo + " का पूरा रिकॉर्ड हटाएँ? प्रश्न और सेट किया गया समय दोनों हट जाएँगे।")) return;
+  try {
+    await testDocRef(course, testNo).delete();
+    $("adminSaveMessage").textContent = "पूरा टेस्ट रिकॉर्ड हटा दिया गया।";
+    $("adminDuration").value = "60";
+    $("durationMessage").textContent = "टेस्ट रिकॉर्ड हट गया; डिफॉल्ट समय 60 मिनट रहेगा।";
+    await refreshAdminCount();
+  } catch(e) {
+    $("adminSaveMessage").textContent = "टेस्ट नहीं हट पाया: " + e.message;
+  }
+}
+function clearAdminForm() {
+  $("adminQuestion").value = "";
+  ["adminOpt0","adminOpt1","adminOpt2","adminOpt3"].forEach(id => $(id).value = "");
+  $("adminCorrect").value = "0";
+}
+async function saveAdminQuestion() {
+  const question = $("adminQuestion").value.trim();
+  const options = [0,1,2,3].map(i => $("adminOpt"+i).value.trim());
+  if (!question || options.some(x => !x)) {
+    $("adminSaveMessage").textContent = "कृपया प्रश्न और चारों विकल्प भरें।"; return;
+  }
+  const course = $("adminCourse").value, testNo = $("adminTestNo").value;
+  $("adminSaveMessage").textContent = "Firebase में सेव हो रहा है...";
+  try {
+    const questions = await getCloudQuestions(course, testNo);
+    questions.push([question, options, Number($("adminCorrect").value)]);
+    await writeCloudQuestions(course, testNo, questions);
+    $("adminSaveMessage").textContent = "प्रश्न सभी बच्चों के लिए प्रकाशित हो गया। कुल " + questions.length + " प्रश्न।";
+    clearAdminForm();
+    await refreshAdminCount();
+  } catch(e) { $("adminSaveMessage").textContent = "सेव नहीं हुआ: " + e.message; }
+}
+function parseBulkQuestions(raw) {
+  const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const out = [];
+  for (let i=0; i<lines.length; i++) {
+    const parts = lines[i].includes("|") ? lines[i].split("|").map(x=>x.trim()) : lines[i].split(",").map(x=>x.trim());
+    if (i===0 && /question|प्रश्न/i.test(parts[0])) continue;
+    if (parts.length !== 6) throw new Error("लाइन " + (i+1) + " में 6 कॉलम नहीं हैं।");
+    const answer = parts[5].toUpperCase();
+    const correct = ({A:0,B:1,C:2,D:3})[answer] ?? (["0","1","2","3"].includes(answer) ? Number(answer) : -1);
+    if (!parts[0] || parts.slice(1,5).some(x=>!x) || correct < 0) throw new Error("लाइन " + (i+1) + " में प्रश्न/विकल्प/सही उत्तर जाँचें।");
+    out.push([parts[0], parts.slice(1,5), correct]);
+  }
+  return out;
+}
+async function saveBulkQuestions() {
+  try {
+    const parsed = parseBulkQuestions($("bulkQuestions").value);
+    if (!parsed.length) throw new Error("पहले प्रश्न लिखें या CSV फाइल चुनें।");
+    const course = $("adminCourse").value, testNo = $("adminTestNo").value;
+    $("adminSaveMessage").textContent = parsed.length + " प्रश्न सेव हो रहे हैं...";
+    const existing = await getCloudQuestions(course, testNo);
+    await writeCloudQuestions(course, testNo, existing.concat(parsed));
+    $("bulkQuestions").value = "";
+    $("adminSaveMessage").textContent = parsed.length + " नए प्रश्न प्रकाशित हुए। कुल " + (existing.length+parsed.length) + " प्रश्न।";
+    await refreshAdminCount();
+  } catch(e) { $("adminSaveMessage").textContent = "सेव नहीं हुआ: " + e.message; }
+}
+$("bulkCsvFile").addEventListener("change", async function() {
+  const file = this.files && this.files[0]; if (!file) return;
+  $("bulkQuestions").value = await file.text();
+  $("adminSaveMessage").textContent = "CSV पढ़ ली गई। अब प्रश्न जाँचकर सेव करें।";
+});
+function downloadCsvTemplate() {
+  const csv = "Question,Option A,Option B,Option C,Option D,Correct Answer (A/B/C/D)\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = "test-questions-template.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+$("adminCourse").addEventListener("change", function(){ refreshAdminCount(); loadAdminDuration(); loadAdvancedSettings(); });
+$("adminTestNo").addEventListener("change", function(){ refreshAdminCount(); loadAdminDuration(); loadAdvancedSettings(); });
+
+const courseTests = {
+  "CCC":["Computer Fundamentals","Hardware एवं Software","Windows एवं File Management","LibreOffice Writer","LibreOffice Calc","LibreOffice Impress","Internet एवं Web","Email एवं Digital Communication","Cyber Security एवं Digital Payment","Full Mock Test"],
+  "O Level":["IT Tools and Network Basics","Web Designing and Publishing","Programming and Problem Solving through Python","Internet of Things and its Applications","O Level Full Mock Test"],
+  "ADCA":["Computer Fundamentals","Operating System","MS Office","Advanced Excel","DTP एवं Graphics","HTML एवं CSS","Database","Programming","Practical Test","ADCA Full Mock Test"],
+  "DTP":["DTP Fundamentals","PageMaker","CorelDRAW","Adobe Photoshop","Adobe InDesign","Photo Editing एवं Design","Typography एवं Color Theory","Printing एवं Page Layout","DTP Practical","DTP Full Mock Test"],
+  "CCA":["Computer Fundamentals","Windows एवं File Management","MS Word","MS Excel","MS PowerPoint","Internet एवं Email","Typing एवं हिंदी टाइपिंग","Digital Payments एवं Cyber Security","Computer Practical","CCA Full Mock Test"],
+  "Tally Prime":["Tally Introduction एवं Company Creation","Groups एवं Ledgers","Accounting Vouchers","Purchase एवं Sales","GST","Inventory Management","Banking एवं Reconciliation","Payroll","Final Accounts","Full Mock Test"],
+  "DCA":["Computer Fundamentals","Windows","MS Word","MS Excel","PowerPoint","Internet","DCA Full Mock Test"]
+};
+window.showCourse = async function(course) {
+  $("home").classList.add("hidden"); $("quizPanel").classList.add("hidden");
+  $("coursePanel").classList.remove("hidden");
+  $("courseTitle").textContent = course + " ONLINE TEST SERIES";
+  $("courseDesc").textContent = "Published टेस्ट चुनें। विद्यार्थी अपना नाम और रोल नंबर देकर टेस्ट दे सकते हैं।";
+  const list = $("testList"); list.innerHTML = "<p class='muted'>Firebase से टेस्ट लोड हो रहे हैं...</p>";
+  const names = courseTests[course] || [];
+  list.innerHTML = "";
+  for (let i=0; i<30; i++) {
+    const testNo = i+1, builtIn = (course==="CCC" && i===0) || (course==="Tally Prime" && i===0);
+    try {
+      const [cloud, meta, duration] = await Promise.all([getCloudQuestions(course,testNo), getTestMeta(course,testNo), getTestDuration(course,testNo)]);
+      const title = meta.title || names[i] || "Test " + testNo;
+      const available = builtIn || cloud.length > 0;
+      if (!available && !meta.title) continue;
+      const row = document.createElement("div"); row.className="testrow";
+      const info = document.createElement("div"); info.style.flex="1";
+      const heading = document.createElement("b"); heading.textContent = "Test " + testNo + " – " + title;
+      const sub = document.createElement("div"); sub.className="muted"; sub.textContent = duration + " मिनट · " + (builtIn ? (cloud.length + (course==="CCC"?qs.length:tallyQs.length)) : cloud.length) + " प्रश्न";
+      info.append(heading,sub); row.appendChild(info);
+      const btn = document.createElement("button"); btn.textContent = available ? "टेस्ट शुरू करें" : "अभी उपलब्ध नहीं"; btn.disabled=!available;
+      if (available) btn.onclick = async function() {
+        const studentName = prompt("विद्यार्थी का पूरा नाम लिखें:"); if (!studentName || !studentName.trim()) return;
+        const roll = prompt("रोल नंबर / Student ID लिखें (न हो तो खाली छोड़ें):") || "";
+        try {
+          const latest = await getCloudQuestions(course,testNo);
+          activeDurationMinutes = await getTestDuration(course,testNo);
+          const latestMeta = await getTestMeta(course,testNo);
+          activeTestMeta = {course,testNo,title,passPercent:Number(latestMeta.passPercent)||40,negativeMark:Number(latestMeta.negativeMark)||0,shuffle:!!latestMeta.shuffle};
+          activeStudent = {name:studentName.trim(),roll:roll.trim()};
+          activeQs = builtIn ? (course==="CCC"?qs:tallyQs).concat(latest) : latest;
+          if (activeTestMeta.shuffle) activeQs = [...activeQs].sort(()=>Math.random()-0.5);
+          $("coursePanel").classList.add("hidden"); $("quizPanel").classList.remove("hidden");
+          $("quizTitle").textContent=course+" · Test "+testNo+" – "+title;
+          $("studentExamInfo").textContent="विद्यार्थी: "+activeStudent.name+" | रोल: "+(activeStudent.roll||"-")+" | पास प्रतिशत: "+activeTestMeta.passPercent+"%";
+          renderQuiz();
+        } catch(e) { alert("टेस्ट लोड नहीं हुआ: "+e.message); }
+      };
+      row.appendChild(btn); list.appendChild(row);
+    } catch(e) { console.warn("Test metadata load error",course,testNo,e); }
+  }
+  if (!list.children.length) list.innerHTML = "<p class='muted'>इस कोर्स में अभी कोई टेस्ट प्रकाशित नहीं है। Admin Panel से टेस्ट का नाम और प्रश्न जोड़ें।</p>";
+};
+</script>
+
+<script>
+(function(){loadCustomCourses();const c=new URLSearchParams(location.search).get('course');if(c){try{showCourse(c)}catch(e){}}})();
+</script></body></html>
